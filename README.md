@@ -69,6 +69,41 @@ There are two methods for getting a generated output string from a created
 Grammar: [`execute`] and [`flatten`]. Generally, [`execute`] should be
 preferred if possible.
 
+### Example: "Rez"-style shoot'em up flavor text
+You can use tracery rules to generate mission briefs or announcer lines for a
+rhythm-heavy rail shooter mood:
+
+```rust
+use tracery::grammar;
+
+let g = grammar! {
+    "origin" => "#directive#. #target# #beat#.",
+    "directive" => [
+        "Lock the vector",
+        "Ride the waveform",
+        "Sync your pulse"
+    ],
+    "target" => [
+        "Erase the firewalls",
+        "Tag every hostile node",
+        "Break the machine choir"
+    ],
+    "beat" => [
+        "on the downbeat",
+        "before the drop",
+        "in perfect phase"
+    ]
+}?;
+
+let line = g.flatten(&mut rand::thread_rng())?;
+println!("{line}");
+```
+
+Possible outputs include:
+
+- `Lock the vector. Break the machine choir in perfect phase.`
+- `Ride the waveform. Tag every hostile node before the drop.`
+
 ### execute
 [`execute`] takes two parameters: the rule to expand and an RNG to use
 during generation. The RNG can be any type implementing [`rand::Rng`].
